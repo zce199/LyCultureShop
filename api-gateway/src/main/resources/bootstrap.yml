@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    nacos:
+      config:
+        server-addr: 192.168.186.199:8848
+        file-extension: yaml
+        username: nacos
+        password: nacos
+        extension-configs:
+          - data-id: common-gateway-security.yaml
+            group: DEFAULT_GROUP
+            refresh: true
+
+

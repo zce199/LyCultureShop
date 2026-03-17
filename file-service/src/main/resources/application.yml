@@ -1,0 +1,15 @@
+server:
+  port: 8004
+spring:
+  application:
+    name: file-service
+
+
+minio:
+  endpoint: http://192.168.186.199:9000
+  accessKey: jack
+  secretKey: jack199200
+  bucket: e-commerce
+
+
+

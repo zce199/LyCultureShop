@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.Hqm.product.mapper.ProductMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.Hqm.product.bean.Product">
+        <id column="id" property="id" />
+        <result column="name" property="name" />
+        <result column="image" property="image" />
+        <result column="description" property="description" />
+        <result column="price" property="price" />
+        <result column="stock" property="stock" />
+        <result column="category_id" property="categoryId" />
+        <result column="status" property="status" />
+        <result column="create_time" property="createTime" />
+        <result column="product_type" property="productType" />
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, name, image, description, price, stock, category_id, status, create_time, product_type
+    </sql>
+    <update id="updateStatus">
+        UPDATE product
+        SET status = #{status}
+        WHERE id = #{id}
+    </update>
+</mapper>
