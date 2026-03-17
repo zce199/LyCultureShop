@@ -5,16 +5,25 @@ spring:
   cloud:
     nacos:
       discovery:
-        server-addr: 192.168.186.199:8848
+        server-addr: nacos:8848
         username: nacos
         password: nacos
 
       config:
-        server-addr: 192.168.186.199:8848
+        server-addr: nacos:8848
         file-extension: yaml
         username: nacos
         password: nacos
         extension-configs:
+          - data-id: common-db.yaml
+            group: DEFAULT_GROUP
+            refresh: true
+          - data-id: common-redis.yaml
+            group: DEFAULT_GROUP
+            refresh: true
+          - data-id: common-mybatis.yaml
+            group: DEFAULT_GROUP
+            refresh: true
           - data-id: common-gateway-security.yaml
             group: DEFAULT_GROUP
             refresh: true
