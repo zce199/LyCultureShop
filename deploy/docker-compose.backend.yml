@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  api-gateway:
+    image: e-api-gateway:latest
+    container_name: e-api-gateway
+    restart: always
+    ports:
+      - "9010:9010"
+    networks:
+      - e-network
+
+  user-service:
+    image: e-user-service:latest
+    container_name: e-user-service
+    restart: always
+    networks:
+      - e-network
+
+  product-service:
+    image: e-product-service:latest
+    container_name: e-product-service
+    restart: always
+    networks:
+      - e-network
+
+  order-service:
+    image: e-order-service:latest
+    container_name: e-order-service
+    restart: always
+    networks:
+      - e-network
+
+  file-service:
+    image: e-file-service:latest
+    container_name: e-file-service
+    restart: always
+    networks:
+      - e-network
+
+networks:
+  e-network:
+    external: true
